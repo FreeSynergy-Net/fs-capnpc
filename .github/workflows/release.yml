@@ -9,6 +9,10 @@ permissions:
   attestations: write
   packages: write   # required by the optional container job (GitHub checks it even when skipped)
 
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: false
+
 jobs:
   release:
     uses: FreeSynergy-Net/fs-release/.github/workflows/release.yml@7cfb2298bd4bcdb13f92c3651bfc8377fc30c7ed

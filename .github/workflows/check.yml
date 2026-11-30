@@ -7,6 +7,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: "${{ github.workflow }}-${{ github.ref }}"
+  cancel-in-progress: true
+
 jobs:
   check:
     uses: FreeSynergy-Net/fs-release/.github/workflows/check.yml@7cfb2298bd4bcdb13f92c3651bfc8377fc30c7ed
